@@ -1,0 +1,36 @@
+/* Hyrule host chrome only. Shared Atlas controls keep their own layout. */
+body { margin: 0; background: #f4efe5; }
+[hidden] { display: none !important; }
+
+.benchmark-attribution {
+  position: fixed;
+  inset: auto 8px max(72px, calc(env(safe-area-inset-bottom) + 60px)) auto;
+  box-sizing: border-box;
+  max-width: min(70vw, calc(100% - 21rem));
+  z-index: 10;
+  font: 11px/1.3 "Segoe UI", sans-serif;
+  background: #fbf8f2d9;
+  color: #252820;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+.benchmark-attribution a { color: inherit; }
+
+/* Keep the credits above the toolbar on narrow screens. Wider phones
+   can fit them next to the four 48px controls and their two 8px gaps. */
+@media (max-width: 48rem) {
+  .benchmark-attribution {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    max-width: none;
+  }
+  body:has(.atlas-shell[data-mobile-menu], #atlas-selection[data-mobile-sheet]:not([hidden])) .benchmark-attribution {
+    visibility: hidden;
+  }
+}
+@media (min-width: 410px) and (max-width: 48rem) {
+  .benchmark-attribution {
+    right: 232px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}

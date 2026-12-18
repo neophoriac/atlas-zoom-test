@@ -1,0 +1,26 @@
+#trial{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:15;width:min(310px,100% - 24px);color:#252820;font:15px/1.35 system-ui,sans-serif;--accent:#245d61}
+#trial .rail,#details{border-radius:16px;background:#fbf8f2;box-shadow:0 2px 12px #20282040;padding:4px}
+#trial .rail{width:fit-content;margin:auto;display:flex;align-items:center;gap:2px}
+#trial button{border:0;border-radius:12px;padding:0 12px;background:none;color:var(--accent);font:inherit;font-weight:650;min-height:44px;touch-action:manipulation;white-space:nowrap;cursor:pointer}
+#trial button:focus-visible{outline:3px solid #d7832e;outline-offset:-3px}
+#trial button[aria-pressed=true],#trial #run{color:#fff;background:var(--accent)}
+#trial button:disabled{opacity:.68;cursor:default}
+#trial #options,#trial #send{background:#e2ece9}
+#trial #progress span{padding-left:12px;min-width:154px;font-weight:600}
+#trial [data-stop],#trial #notice{color:#963421}
+#trial #notice:empty{display:none}
+#trial #details{padding:14px 16px;margin-top:6px;max-height:calc(100dvh - 152px);overflow:auto;overscroll-behavior:contain}
+#trial strong{font-size:17px}
+#trial p{margin:5px 0;color:#50564e;font-size:14px}
+#trial label{display:flex;align-items:center;min-height:44px;gap:8px;cursor:pointer}
+#trial input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+#trial table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#trial td,#trial th{text-align:right;padding:4px 0}
+#trial th:first-child{text-align:left}
+#trial tbody tr{border-top:1px solid #ded9cc}
+#trial tbody tr:first-child{color:var(--accent);font-weight:bold}
+#trial #run,#trial #send{margin-top:7px;width:100%}
+#trial:has(#results:not([hidden])) strong + p{display:none}
+@media(max-width:405px){#trial{top:max(68px,env(safe-area-inset-top))}}
+@media(max-width:48rem){body:has(.atlas-shell[data-mobile-menu],#atlas-selection[data-mobile-sheet]:not([hidden])) #trial:not(:has(#progress:not([hidden]))){visibility:hidden}}
+@media(min-width:48.01rem){#trial{left:calc(50% + 9rem)}}
